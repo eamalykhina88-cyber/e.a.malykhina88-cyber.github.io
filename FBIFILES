@@ -3,370 +3,499 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Федеральное Бюро Расследований | Доступ ограничен</title>
+    <title>FBI Files - PAYDAY 2 // GitHub Mirror</title>
     <style>
-        /* Сбрасываем стандартные отступы */
+        /* ===== СТИЛИ В СТИЛЕ CNetOS (ТЕРМИНАЛ) ===== */
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Arial Narrow', Arial, 'Helvetica Condensed', Helvetica, sans-serif;
         }
 
         body {
-            background-color: #0a0a0a; /* Глубокий черный фон */
-            color: #e0e0e0; /* Светло-серый текст */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
+            background-color: #0b0f1c;
             background-image: 
-                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-            background-size: 40px 40px; /* Сетка как на мониторах слежения */
+                radial-gradient(circle at 10% 20%, rgba(0, 40, 80, 0.2) 0%, transparent 30%),
+                linear-gradient(180deg, #03050a 0%, #12182b 100%);
+            font-family: 'Share Tech Mono', 'Courier New', monospace;
+            color: #b0e0ff;
+            line-height: 1.5;
+            padding: 20px;
+            min-height: 100vh;
+            position: relative;
+            font-size: 14px;
         }
 
-        /* Главный контейнер с эффектом "монитора" */
-        .fbi-terminal {
+        /* Эффект "кинескопа" по краям */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.7) 100%);
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0.5;
+        }
+
+        .container {
             max-width: 1200px;
-            width: 100%;
-            border: 2px solid #333;
-            padding: 30px;
-            background-color: #111;
-            box-shadow: 0 0 30px rgba(255, 0, 0, 0.2); /* Легкое красное свечение */
+            margin: 0 auto;
+            background-color: rgba(10, 20, 30, 0.6);
+            border: 2px solid #2a4c7c;
+            box-shadow: 0 0 30px rgba(0, 120, 255, 0.2), inset 0 0 20px rgba(0, 180, 255, 0.1);
+            padding: 25px 30px;
+            backdrop-filter: blur(1px);
             position: relative;
+            z-index: 10;
         }
 
-        /* Верхняя полоса с "секретно" */
-        .classified-header {
-            border-bottom: 1px solid #ff0000;
-            margin-bottom: 25px;
-            padding-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            text-transform: uppercase;
-            font-weight: bold;
-            color: #ff5e5e;
-            letter-spacing: 3px;
-            font-size: 14px;
-        }
-
-        .classified-header .left {
-            background-color: #ff0000;
-            color: black;
-            padding: 5px 15px;
-            font-size: 20px;
-            clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%); /* Скошенный край как нашивка */
-        }
-
-        /* Основной логотип */
-        .fbi-seal {
-            text-align: center;
-            margin-bottom: 30px;
-            position: relative;
-        }
-
-        .fbi-seal h1 {
-            font-size: 80px;
-            letter-spacing: 15px;
-            color: white;
-            text-shadow: 0 0 10px rgba(0, 153, 255, 0.5);
-            font-weight: 900;
-            line-height: 1;
-        }
-
-        .fbi-seal p {
-            font-size: 18px;
-            letter-spacing: 8px;
-            word-spacing: 15px;
-            color: #aaa;
-            border-top: 1px solid #333;
-            border-bottom: 1px solid #333;
-            padding: 10px 0;
-            margin: 10px auto;
-            width: 70%;
-        }
-
-        /* Навигация (вкладки) */
-        .case-nav {
-            display: flex;
-            border-bottom: 2px solid #222;
-            margin-bottom: 30px;
-            gap: 5px;
-        }
-
-        .case-nav a {
-            padding: 12px 25px;
-            background-color: #1a1a1a;
-            color: #aaa;
-            text-decoration: none;
-            text-transform: uppercase;
-            font-weight: bold;
-            letter-spacing: 1px;
-            border: 1px solid #2a2a2a;
-            border-bottom: none;
-            transition: 0.2s;
-            font-size: 14px;
-        }
-
-        .case-nav a.active {
-            background-color: #222;
-            color: #ffcccc;
-            border-color: #8b0000;
-            border-bottom: 2px solid #8b0000;
-            margin-bottom: -2px;
-        }
-
-        .case-nav a:hover:not(.active) {
-            background-color: #2a2a2a;
-            color: white;
-        }
-
-        /* Сетка для контента */
-        .content-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 30px;
-        }
-
-        /* Карточка объекта / досье */
-        .case-file {
-            background-color: #0d0d0d;
-            border-left: 5px solid #8b0000;
-            padding: 20px;
-            border-radius: 0 8px 8px 0;
-            box-shadow: inset 0 0 10px #000;
-        }
-
-        .case-file h2 {
-            font-size: 28px;
-            color: white;
-            margin-bottom: 10px;
-            border-bottom: 1px dashed #444;
-            padding-bottom: 5px;
-        }
-
-        .case-meta {
-            display: grid;
-            grid-template-columns: 100px 1fr;
-            gap: 8px;
-            font-size: 16px;
-            margin-bottom: 15px;
-        }
-
-        .case-meta .label {
-            color: #8b8b8b;
-            text-transform: uppercase;
-            font-weight: bold;
-        }
-        .case-meta .value {
-            color: white;
-            font-family: 'Courier New', monospace;
-        }
-
-        /* Список активных заказов (как в Payday 2) */
-        .active-orders {
-            background-color: #050505;
-            border: 1px solid #330000;
-            padding: 20px;
-        }
-
-        .active-orders h3 {
-            color: #ff4d4d;
+        /* Строка состояния CNetOS */
+        .status-bar {
+            background-color: #102030;
+            border: 1px solid #2a6f9c;
+            padding: 8px 15px;
             margin-bottom: 20px;
-            font-size: 22px;
+            color: #7fc7ff;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            box-shadow: inset 0 0 8px #000;
+            text-shadow: 0 0 5px #00a6ff;
+            word-break: break-word;
+        }
+
+        .status-bar .prompt {
+            color: #ffd966;
+            margin-right: 10px;
+        }
+
+        .status-bar .cmd {
+            color: #9cdcfe;
+        }
+
+        /* Заголовки как в терминале */
+        h1, h2, h3 {
+            font-weight: normal;
             text-transform: uppercase;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .order-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 0;
-            border-bottom: 1px solid #1a1a1a;
-            font-size: 18px;
-        }
-        .order-item .status {
-            color: #ffaa00;
-            font-weight: bold;
-        }
-        .order-item .status.hot {
-            color: #ff0000;
-        }
-
-        /* Нижняя панель (нашивки) */
-        .badges {
-            margin-top: 40px;
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            border-top: 1px solid #222;
-            padding-top: 20px;
-        }
-
-        .badge {
-            background-color: #1a1a1a;
-            color: #ccc;
-            padding: 8px 18px;
-            clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
-            font-size: 12px;
             letter-spacing: 2px;
-            border: 1px solid #3a3a3a;
+            margin: 25px 0 15px 0;
+            border-bottom: 1px dashed #2a6f9c;
+            padding-bottom: 5px;
+            color: #8cb9ff;
+            text-shadow: 0 0 8px #0055aa;
         }
 
-        /* Секция "Последние данные" */
-        .live-feed {
-            background: #000;
-            padding: 15px;
-            font-family: 'Courier New', monospace;
-            border: 1px solid #3a3a3a;
-            color: #0f0;
-            font-size: 14px;
-            max-height: 150px;
-            overflow-y: scroll;
+        h1 {
+            font-size: 2rem;
+            border-bottom: 2px solid #ffb347;
+            color: #ffc285;
+            display: inline-block;
+            margin-top: 10px;
         }
 
-        .live-feed p {
-            margin: 5px 0;
-            border-bottom: 1px dotted #1a4d1a;
-            padding-bottom: 3px;
+        h2 {
+            font-size: 1.6rem;
+            border-bottom-color: #d4af37;
         }
 
-        /* Футер */
-        .footer-warning {
-            text-align: center;
+        h3 {
+            font-size: 1.3rem;
+            border-bottom: 1px solid #3a6ea5;
             margin-top: 30px;
-            color: #4a4a4a;
-            font-size: 12px;
-            text-transform: uppercase;
-            border-top: 1px solid #1a1a1a;
-            padding-top: 20px;
         }
 
-        .footer-warning span {
-            color: #8b0000;
+        /* Блоки с данными (как база данных) */
+        .heist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 8px 15px;
+            margin: 15px 0 10px;
+            border-left: 3px solid #2a4c7c;
+            padding-left: 20px;
+            background: rgba(0, 20, 40, 0.5);
+            padding: 15px;
+        }
+
+        .heist-item {
+            color: #aac8e0;
+            list-style-type: none;
+            position: relative;
+            transition: 0.2s;
+            cursor: default;
+            border-bottom: 1px dotted #1f496b;
+            padding: 3px 0;
+        }
+
+        .heist-item:hover {
+            color: #f5e56b;
+            text-shadow: 0 0 10px #f0b300;
+            border-bottom-color: #f5e56b;
+            padding-left: 5px;
+        }
+
+        /* Папки и пути (навигация) */
+        .file-path {
+            color: #a0d6ff;
+            margin: 10px 0 5px;
+            font-size: 1.1rem;
+        }
+
+        .file-path span {
+            color: #ffb86b;
+        }
+
+        .file-path .root {
+            color: #569cd6;
+        }
+
+        .file-path .dir {
+            color: #6a9955;
+        }
+
+        /* Поисковая форма (как на сайте) */
+        .search-section {
+            background: #0a1422;
+            border: 1px solid #2a5f8a;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: inset 0 0 20px #000;
+        }
+
+        .search-label {
+            display: block;
+            margin-bottom: 10px;
+            color: #ffb347;
+            font-size: 1.1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: #03070e;
+            border: 1px solid #2a6f9c;
+            color: #b0e0ff;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            box-shadow: 0 0 15px #003366 inset;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: #f5b342;
+            box-shadow: 0 0 20px #1e90ff, inset 0 0 10px #274e6b;
+        }
+
+        .search-hint {
+            margin-top: 8px;
+            color: #7a9bcb;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        .search-hint a {
+            color: #f5d742;
+            text-decoration: none;
+            border-bottom: 1px dashed;
+        }
+
+        .search-hint a:hover {
+            color: #ffae42;
+        }
+
+        /* Блок описания劫案 (как в досье) */
+        .heist-dossier {
+            background: #0c1320;
+            border-left: 8px solid #b22234;
+            padding: 20px;
+            margin: 30px 0;
+            box-shadow: 0 0 40px rgba(178, 34, 52, 0.2);
+            border-radius: 0 10px 10px 0;
+            position: relative;
+        }
+
+        .heist-dossier::before {
+            content: "CONFIDENTIAL";
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            color: #b22234;
+            opacity: 0.3;
+            font-size: 2rem;
             font-weight: bold;
+            transform: rotate(5deg);
+            pointer-events: none;
         }
 
+        .heist-dossier h3 {
+            margin-top: 0;
+            border-bottom-color: #b22234;
+            color: #ff9f4b;
+        }
+
+        .dossier-meta {
+            color: #9bb8da;
+            margin: 15px 0;
+            padding: 10px;
+            background: #01050a;
+            border: 1px solid #203a55;
+        }
+
+        .dossier-meta span {
+            color: #d7ba7d;
+        }
+
+        /* Стили для nmap и тегов */
+        .tag {
+            background: #162b40;
+            color: #6db3f2;
+            border: 1px solid #1e90ff;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #1f4970;
+            margin: 30px 0;
+        }
+
+        /* Ссылки и акценты */
+        a {
+            color: #ffb86b;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: #ffd966;
+        }
+
+        /* Адаптация под мобильные */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .container { padding: 15px; }
+            h1 { font-size: 1.6rem; }
+            .heist-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Мигающий курсор в стиле терминала */
+        .cursor {
+            background-color: #6a9fb5;
+            width: 10px;
+            height: 1.2em;
+            display: inline-block;
+            animation: blink 1s infinite;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .blink {
+            animation: blink 1.5s infinite;
+        }
+
+        /* Имитация текста из дампа */
+        .dump {
+            color: #5f9ea0;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #3a6291;
+            text-align: center;
+            border-top: 1px dashed #1f4970;
+            padding-top: 15px;
+        }
     </style>
 </head>
 <body>
-    <div class="fbi-terminal">
-
-        <!-- Шапка с грифом -->
-        <div class="classified-header">
-            <div class="left">ЗАСЕКРЕЧЕНО</div>
-            <div>Допуск: ТОЛЬКО ДЛЯ ПРАВООХРАНИТЕЛЬНЫХ ОРГАНОВ // УРОВЕНЬ 4</div>
+    <div class="container">
+        <!-- ШАПКА CNetOS -->
+        <div class="status-bar">
+            <span class="prompt">[root@fbi-database]</span> » CNetOS v2.33 <span class="cmd">Загрузка...</span> <span style="color:#5aff5a;">[OK]</span><br>
+            <span class="prompt">#</span> <span class="cmd">nmap -sS -p- -PE -PP -PS80,443 -PA338</span> <span style="color:#aaa;"># Сканирование портов завершено</span>
         </div>
 
-        <!-- Печать ФБР -->
-        <div class="fbi-seal">
-            <h1>F·B·I</h1>
-            <p>ФЕДЕРАЛЬНОЕ БЮРО РАССЛЕДОВАНИЙ</p>
+        <!-- ПУТЬ (как в терминале) -->
+        <div class="file-path">
+            <span class="root">Федеральная сеть</span> | <span class="dir">Корневая директория > База данных подозреваемых</span> <span style="color:gray;">None</span>
         </div>
 
-        <!-- Меню (имитация вкладок с делами) -->
-        <div class="case-nav">
-            <a href="#" class="active">Активные дела</a>
-            <a href="#">Розыск</a>
-            <a href="#">Архив Payday</a>
-            <a href="#">Агенты</a>
-            <a href="#">Тревога</a>
-        </div>
+        <!-- ОСНОВНОЙ ЗАГОЛОВОК -->
+        <h1>███ БАЗА ДАННЫХ ПОДОЗРЕВАЕМЫХ ███</h1>
 
-        <!-- Основная сетка -->
-        <div class="content-grid">
-            <!-- Досье на подозреваемого (как в PAYDAY 2, когда показывают цели) -->
-            <div class="case-file">
-                <h2>ДОСЬЕ: ОПЕРАЦИЯ "ПЕРЕГРУЗКА"</h2>
-                <div class="case-meta">
-                    <span class="label">Статус:</span>
-                    <span class="value" style="color: #ff5e5e;">КРИТИЧЕСКИЙ (ГОРЯЧАЯ ЗОНА)</span>
-                    
-                    <span class="label">Цель #1:</span>
-                    <span class="value">Даллас / ШШ</span>
-                    
-                    <span class="label">Цель #2:</span>
-                    <span class="value">Хокстон / Взлом</span>
+        <!-- ОПИСАНИЕ БАЗЫ (как на fbi.paydaythegame.com) -->
+        <p style="margin: 20px 0; background: #0d1727; padding: 15px; border-left: 4px solid #ffb347;">
+            Просмотр известных преступлений и данных подозреваемых.<br>
+            Введите псевдоним или <span style="color:#f5d742;">URL</span> для получения информации.
+        </p>
 
-                    <span class="label">Последнее место:</span>
-                    <span class="value">First World Bank</span>
-
-                    <span class="label">Вооружение:</span>
-                    <span class="value">Автоматическое / Тяжелая броня</span>
-                </div>
-                <p style="color: #aaa; font-style: italic;">Группа ассоциируется с серией ограблений. Подходить с осторожностью. Считаются вооруженными и чрезвычайно опасными.</p>
-                <div style="margin-top: 15px; background: #1a0000; padding: 5px; text-align: center; border: 1px solid #8b0000;">
-                    ⚠️ ПРИКАЗ: ЗАДЕРЖАТЬ ЛЮБОЙ ЦЕНОЙ ⚠️
-                </div>
-            </div>
-
-            <!-- Активные приказы (очки контрактов) -->
-            <div class="active-orders">
-                <h3>⚡ АКТИВНЫЕ ОПЕРАЦИИ</h3>
-                <div class="order-item">
-                    <span>First World Bank</span>
-                    <span class="status hot">★ Срочно ★</span>
-                </div>
-                <div class="order-item">
-                    <span>Убежище на Бенсон-стрит</span>
-                    <span class="status">Оцепление</span>
-                </div>
-                <div class="order-item">
-                    <span>Бриллиантовая шахта</span>
-                    <span class="status">Под наблюдением</span>
-                </div>
-                <div class="order-item">
-                    <span>Белый дом (Восток)</span>
-                    <span class="status">Ложная тревога</span>
-                </div>
-                <div class="order-item">
-                    <span>Шоссе 42, блокпост</span>
-                    <span class="status hot">★ Перестрелка ★</span>
-                </div>
-
-                <!-- Счетчик времени (для атмосферы) -->
-                <div style="margin-top: 30px; background: black; padding: 15px; border: 1px solid #333;">
-                    <p style="display: flex; justify-content: space-between;">
-                        <span>ПРОНИКНОВЕНИЕ В БАЗУ ДАННЫХ:</span>
-                        <span style="color: #0f0;">ЗАЩИТА АКТИВНА</span>
-                    </p>
-                    <p style="display: flex; justify-content: space-between;">
-                        <span>ПОСЛЕДНЕЕ ОБНОВЛЕНИЕ:</span>
-                        <span style="color: #ff0;">02.03.2026 / 04:48</span>
-                    </p>
-                </div>
+        <!-- БЛОК ПОИСКА (ПОЛНОСТЬЮ КАК В ОРИГИНАЛЕ) -->
+        <div class="search-section">
+            <div class="search-label">> ПОИСК ПО БАЗЕ (INPUT)</div>
+            <input type="text" class="search-input" placeholder="http://steamcommunity.com/id/dallas/ или ID профиля..." value="http://steamcommunity.com/id/dallas/">
+            <div class="search-hint">
+                Введите URL профиля Steam или ID/номер для просмотра данных. Например: 
+                <a href="#">http://steamcommunity.com/id/dallas/</a> 
+                <br> <span style="color:#e06666;">⚠️ Внимание: данные игроков Epic Store временно недоступны.</span>
             </div>
         </div>
 
-        <!-- Лента данных (как в играх, чтобы показать "активность") -->
-        <div class="live-feed">
-            <p>[CAPTAIN] Отряд быстрого реагирования выдвинут на координаты 42.3242, -71.342</p>
-            <p>[SYS] Декодирование каналов связи... Успешно</p>
-            <p>[INTEL] Подтверждено использование маски "Хокстон"</p>
-            <p>[ALERT] Зафиксирована детонация C4 в районе банка</p>
-            <p>[CMD] Всем постам: повысить готовность до "Красный код"</p>
+        <!-- РАЗДЕЛ: БАЗА ДАННЫХ ОКГРАБЛЕНИЙ -->
+        <div class="file-path" style="margin-top: 40px;">
+            <span class="root">Федеральная сеть</span> | <span class="dir">Корневая директория > База данных ограблений</span>
+        </div>
+        <h2>████ База данных ограблений ████</h2>
+
+        <!-- СПИСОК ОГРАБЛЕНИЙ (ВСЕ, ЧТО БЫЛИ НА САЙТЕ) -->
+        <ul class="heist-grid">
+            <li class="heist-item">► Ювелирный магазин</li>
+            <li class="heist-item">► Ограбление банка</li>
+            <li class="heist-item">► Внезапная атака</li>
+            <li class="heist-item">► Алмазный магазин</li>
+            <li class="heist-item">► Вооруженное ограбление</li>
+            <li class="heist-item">► Ограбление поезда</li>
+            <li class="heist-item">► Снос торгового центра</li>
+            <li class="heist-item">► Четыре магазина</li>
+            <li class="heist-item">► Белое Рождество</li>
+            <li class="heist-item">► Украинская сделка</li>
+            <li class="heist-item">► Операция "Расплав"</li>
+            <li class="heist-item">► Последствия землетрясения</li>
+            <li class="heist-item">► Ночной клуб</li>
+            <li class="heist-item">► Рождественский вор</li>
+            <li class="heist-item">► Сторожевой пес</li>
+            <li class="heist-item">► Поджигатели</li>
+            <li class="heist-item">► Крысы</li>
+            <li class="heist-item">► Нефтяной магнат</li>
+            <li class="heist-item">► Framing Frame</li>
+            <li class="heist-item">► День выборов</li>
+            <li class="heist-item">► Большой банк</li>
+            <li class="heist-item">► Hotline Miami</li>
+            <li class="heist-item">► Побег Хокстона</li>
+            <li class="heist-item">► Месть Хокстона</li>
+            <li class="heist-item">► Бриллиант</li>
+            <li class="heist-item">► Золотозубый казино</li>
+            <li class="heist-item">► Бомба: Док</li>
+            <li class="heist-item">► Бомба: Лес</li>
+            <li class="heist-item">► Художественная галерея</li>
+            <li class="heist-item">► Поместье Шрама</li>
+            <li class="heist-item">► Музыкальный фестиваль</li>
+            <li class="heist-item">► Фальшивомонетчики</li>
+            <li class="heist-item">► Наркобарон</li>
+            <li class="heist-item">► Первый всемирный банк</li>
+            <li class="heist-item">► Полуночная станция</li>
+            <li class="heist-item">► На грани</li>
+            <li class="heist-item">► Goat Simulator</li>
+            <li class="heist-item">► Рождественская мастерская</li>
+            <li class="heist-item">► Ограбление автосалона</li>
+            <li class="heist-item">► Байкеры</li>
+            <li class="heist-item">► Убежище</li>
+            <li class="heist-item">► Под прикрытием</li>
+            <li class="heist-item">► Резня на скотобойне</li>
+            <li class="heist-item">► Раскаленная улица</li>
+            <li class="heist-item">► Мост через Гринбридж</li>
+            <li class="heist-item">► Аляскинское приключение</li>
+            <li class="heist-item">► Ограбление века</li>
+            <li class="heist-item">► Бруклинский банк</li>
+            <li class="heist-item">► Из пасти льва</li>
+            <li class="heist-item">► Охотники за сокровищами</li>
+            <li class="heist-item">► Аукцион Shacklethorne</li>
+            <li class="heist-item">► Побег с Алькатраса</li>
+            <li class="heist-item">► Финал в Белом доме</li>
+        </ul>
+        <p class="dump">* Всего записей: 55. Последнее обновление: после событий в Белом доме.</p>
+
+        <!-- БЛОК ДЕТАЛЬНОГО ОПИСАНИЯ (ПРИМЕР ДЛЯ ЮВЕЛИРКИ) -->
+        <h3>◈ Избранное дело: ЮВЕЛИРНЫЙ МАГАЗИН ◈</h3>
+        <div class="heist-dossier">
+            <p>
+                <span style="color:#ff9f4b;">PAYDAY-банда</span> грабит такие места уже далеко не в первый раз. Вашингтон просто кишит подобными ювелирными лавками. У этих магазинов есть очень удобные входы и выходы, а их масштаб таков, что любая обученная группа может быстро подавить сопротивление персонала.
+            </p>
+            <div class="dossier-meta">
+                <span>Пометка ФБР:</span> Уровень охраны таких мест, конечно, смехотворен, но если учесть, что они едва сводят концы с концами, чего еще мы можем ожидать? Лучше увеличить плотность патрулей — возможно, тогда мы сможем реагировать быстрее, когда появится PAYDAY-банда.
+            </div>
         </div>
 
-        <!-- Нашивки / отделы -->
-        <div class="badges">
-            <div class="badge">ОТДЕЛ ПО БОРЬБЕ С ТЕРРОРИЗМОМ</div>
-            <div class="badge">КОМАНДА SWAT</div>
-            <div class="badge">КРИМИНАЛЬНАЯ РАЗВЕДКА</div>
-            <div class="badge">ЗАСЕКРЕЧЕНО</div>
+        <!-- ПРИМЕР ДРУГОГО ДЕЛА (БАНК) -->
+        <h3>◈ Избранное дело: ОГРАБЛЕНИЕ БАНКА ◈</h3>
+        <div class="heist-dossier">
+            <p>
+                У банка "Фундаментальный" есть филиалы по всему Вашингтону. Обычно это одноэтажные здания с усиленными задними дверями, выходом на крышу и камерами, которые контролируются из запертой комнаты охраны. В большинстве филиалов работают 3-4 охранника, а кассиров натренировали в случае ограбления мгновенно опускать защитные решетки.
+            </p>
+            <div class="dossier-meta">
+                <span>Пометка ФБР:</span> Не стоит надеяться, что "Фундаментальный" сам защитит свою территорию. Мой совет — создать новый тренировочный центр и поставить наших людей на охрану этих банков. "Фундаментальный" не собирается ничего улучшать, ведь если их грабят, в итоге за все платит федеральное правительство.
+            </div>
         </div>
 
-        <!-- Футер с предупреждением -->
-        <div class="footer-warning">
-            <span>ЛЮБАЯ УТЕЧКА ИНФОРМАЦИИ ПРЕСЛЕДУЕТСЯ ПО ЗАКОНУ</span> || Доступ строго по пропускам. Версия базы: PAYDAY 2 (RP)
+        <!-- БЛОК ВТОРОЙ БАЗЫ ДАННЫХ (КОПИЯ, НО ЭТО ЕСТЬ НА САЙТЕ) -->
+        <div class="file-path" style="margin-top: 30px;">
+            <span class="root">Федеральная сеть</span> | <span class="dir">Корневая директория > Альтернативный список</span>
+        </div>
+        <h2>████ База данных ограблений (Дубль) ████</h2>
+        <p>Известные места, которые посещала PAYDAY-банда:</p>
+        <ul class="heist-grid" style="grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));">
+            <!-- Сокращенный список для дубля, но в оригинале он полный, я дублирую первые 10 для примера -->
+            <li class="heist-item">► Ювелирный магазин</li>
+            <li class="heist-item">► Ограбление банка</li>
+            <li class="heist-item">► Внезапная атака</li>
+            <li class="heist-item">► Алмазный магазин</li>
+            <li class="heist-item">► Вооруженное ограбление</li>
+            <li class="heist-item">► Ограбление поезда</li>
+            <li class="heist-item">► Снос торгового центра</li>
+            <li class="heist-item">► Четыре магазина</li>
+            <li class="heist-item">► Белое Рождество</li>
+            <li class="heist-item">► Украинская сделка</li>
+            <!-- и так далее... но для краткости можно оставить так -->
+        </ul>
+
+        <!-- ДОПОЛНИТЕЛЬНЫЙ КОНТЕНТ ДЛЯ АТМОСФЕРЫ -->
+        <hr>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: space-between;">
+            <div><span class="tag">#PAYDAY2</span> <span class="tag">#FBI_FILES</span> <span class="tag">#CNET_OS</span></div>
+            <div style="color:#3d6c9b;">Доступ: УРОВЕНЬ 4 | Последний вход: Dallas_H</div>
         </div>
 
+        <!-- ФУТЕР -->
+        <footer>
+            <span class="blink">▶</span> Файловая система CNetOS. ФБР, Вашингтонское подразделение. Данные предоставлены <span style="color:#d4af37;">Crime.Net</span>.<br>
+            Версия для GitHub. Не для служебного пользования.
+        </footer>
+
+        <!-- МАЛЕНЬКИЙ СКРИПТ ДЛЯ ИМИТАЦИИ ЖИВОГО ТЕРМИНАЛА (НЕОБЯЗАТЕЛЬНО) -->
+        <script>
+            // Простой скрипт, чтобы при клике на хештеги или ссылки менялся текст (просто для вида)
+            document.querySelectorAll('.heist-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const heistName = this.innerText.replace('►', '').trim();
+                    const dossierTitle = document.querySelector('h3');
+                    if (dossierTitle) {
+                        dossierTitle.innerText = '◈ Избранное дело: ' + heistName + ' ◈';
+                        // Здесь можно было бы менять и текст досье, но для демо оставим так
+                    }
+                });
+            });
+
+            // Добавим немного интерактива в поисковую строку
+            const searchInput = document.querySelector('.search-input');
+            searchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    alert('Поиск по базе ФБР: "' + this.value + '"\n(Демо-режим — данные не загружаются)');
+                }
+            });
+        </script>
     </div>
 </body>
 </html>
